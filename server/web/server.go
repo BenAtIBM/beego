@@ -30,10 +30,10 @@ import (
 
 	"golang.org/x/crypto/acme/autocert"
 
-	"github.com/beego/beego/v2/core/logs"
-	"github.com/beego/beego/v2/core/utils"
-	beecontext "github.com/beego/beego/v2/server/web/context"
-	"github.com/beego/beego/v2/server/web/grace"
+	"github.com/BenAtIBM/beego/v2/core/logs"
+	"github.com/BenAtIBM/beego/v2/core/utils"
+	beecontext "github.com/BenAtIBM/beego/v2/server/web/context"
+	"github.com/BenAtIBM/beego/v2/server/web/grace"
 )
 
 // BeeApp is an application instance
@@ -266,6 +266,12 @@ func (app *HttpServer) Run(addr string, mws ...MiddleWare) {
 					ClientCAs:  pool,
 					ClientAuth: tls.ClientAuthType(app.Cfg.Listen.ClientAuth),
 				}
+			}
+			//Force min tls version to 1.2 for Angelica Otero (Mar6 2025) slack stating failing security
+			//scan due to TLS 1.0/1.1 being served.
+			if app.Server.TLSConfig == nil {
+				app.Server.TLSConfig = &tls.Config{}
+				app.Server.TLSConfig.MinVersion = tls.VersionTLS13
 			}
 			if err := app.Server.ListenAndServeTLS(app.Cfg.Listen.HTTPSCertFile, app.Cfg.Listen.HTTPSKeyFile); err != nil {
 				logs.Critical("ListenAndServeTLS: ", err)

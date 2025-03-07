@@ -15,12 +15,13 @@
 package toml
 
 import (
-	"github.com/beego/beego/v2/core/utils"
-	"github.com/pelletier/go-toml"
 	"os"
 	"strings"
 
-	"github.com/beego/beego/v2/core/config"
+	"github.com/pelletier/go-toml"
+
+	"github.com/BenAtIBM/beego/v2/core/config"
+	"github.com/BenAtIBM/beego/v2/core/utils"
 )
 
 const keySeparator = "."

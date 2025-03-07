@@ -18,16 +18,17 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/beego/beego/v2/core/utils"
-	"github.com/mitchellh/mapstructure"
 	"io"
 	"os"
 	"strconv"
 	"strings"
 	"sync"
 
-	"github.com/beego/beego/v2/core/config"
-	"github.com/beego/beego/v2/core/logs"
+	"github.com/BenAtIBM/beego/v2/core/utils"
+	"github.com/mitchellh/mapstructure"
+
+	"github.com/BenAtIBM/beego/v2/core/config"
+	"github.com/BenAtIBM/beego/v2/core/logs"
 )
 
 // JSONConfig is a json config parser and implements Config interface.
