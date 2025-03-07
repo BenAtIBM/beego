@@ -1,4 +1,4 @@
-module github.com/beego/beego/v2
+module github.com/BenAtIBM/beego/v2
 
 go 1.24.2
 
